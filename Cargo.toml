@@ -1,0 +1,10 @@
+[package]
+name = "dtc_rs"
+description = "Data and Trading Communications Protocol (DTC Protocol) in pure Rust"
+version = "0.1.0"
+edition = "2024"
+authors = ["Sean Ray <seanray410@gmail.com>"]
+license-file = "./LICENSE"
+
+[dependencies]
+zerocopy = { version = "0.8.28", features = ["derive"] }
