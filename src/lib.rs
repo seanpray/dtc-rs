@@ -10,7 +10,7 @@ pub mod DTC {
     // Type Aliases
     //==========================================================================
 
-    use zerocopy::{IntoBytes, TryFromBytes, Unaligned};
+    use zerocopy::{IntoBytes, TryFromBytes, Unaligned, KnownLayout, Immutable};
 
     /// Standard UNIX date-time value. In seconds.
     pub type t_DateTime = i64;
@@ -185,7 +185,7 @@ pub mod DTC {
     //==========================================================================
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum EncodingEnum {
         BINARY_ENCODING = 0,
         BINARY_WITH_VARIABLE_LENGTH_STRINGS = 1,
@@ -195,7 +195,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum LogonStatusEnum {
         LOGON_SUCCESS = 1,
         LOGON_ERROR = 2,
@@ -204,7 +204,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum RequestActionEnum {
         SUBSCRIBE = 1,
         UNSUBSCRIBE = 2,
@@ -213,7 +213,7 @@ pub mod DTC {
     }
 
     #[repr(i8)]
-    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum UnbundledTradeIndicatorEnum {
         UNBUNDLED_TRADE_NONE = 0,
         FIRST_SUB_TRADE_OF_UNBUNDLED_TRADE = 1,
@@ -221,7 +221,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum OrderStatusEnum {
         ORDER_STATUS_UNSPECIFIED = 0,
         ORDER_STATUS_ORDER_SENT = 1,
@@ -237,7 +237,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum OrderUpdateReasonEnum {
         ORDER_UPDATE_REASON_UNSET = 0,
         OPEN_ORDERS_REQUEST_RESPONSE = 1,
@@ -253,7 +253,7 @@ pub mod DTC {
     }
 
     #[repr(u8)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum AtBidOrAskEnum8 {
         BID_ASK_UNSET_8 = 0,
         AT_BID_8 = 1,
@@ -261,7 +261,7 @@ pub mod DTC {
     }
 
     #[repr(u16)]
-    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum AtBidOrAskEnum {
         BID_ASK_UNSET = 0,
         AT_BID = 1,
@@ -269,7 +269,7 @@ pub mod DTC {
     }
 
     #[repr(u8)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum MarketDepthUpdateTypeEnum {
         MARKET_DEPTH_UNSET = 0,
         MARKET_DEPTH_INSERT_UPDATE_LEVEL = 1,
@@ -277,7 +277,7 @@ pub mod DTC {
     }
 
     #[repr(u8)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum FinalUpdateInBatchEnum {
         FINAL_UPDATE_UNSET = 0,
         FINAL_UPDATE_TRUE = 1,
@@ -286,7 +286,7 @@ pub mod DTC {
     }
 
     #[repr(u8)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum MessageSetBoundaryEnum {
         MESSAGE_SET_BOUNDARY_UNSET = 0,
         MESSAGE_SET_BOUNDARY_BEGIN = 1,
@@ -294,7 +294,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum OrderTypeEnum {
         ORDER_TYPE_UNSET = 0,
         ORDER_TYPE_MARKET = 1,
@@ -307,7 +307,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum TimeInForceEnum {
         TIF_UNSET = 0,
         TIF_DAY = 1,
@@ -319,7 +319,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum BuySellEnum {
         BUY_SELL_UNSET = 0,
         BUY = 1,
@@ -327,7 +327,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum OpenCloseTradeEnum {
         TRADE_UNSET = 0,
         TRADE_OPEN = 1,
@@ -335,7 +335,7 @@ pub mod DTC {
     }
 
     #[repr(i8)]
-    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum PartialFillHandlingEnum {
         PARTIAL_FILL_UNSET = 0,
         PARTIAL_FILL_HANDLING_REDUCE_QUANTITY = 1,
@@ -343,7 +343,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum MarketDataFeedStatusEnum {
         MARKET_DATA_FEED_STATUS_UNSET = 0,
         MARKET_DATA_FEED_UNAVAILABLE = 1,
@@ -351,7 +351,7 @@ pub mod DTC {
     }
 
     #[repr(i8)]
-    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum TradingStatusEnum {
         TRADING_STATUS_UNKNOWN = 0,
         TRADING_STATUS_PRE_OPEN = 1,
@@ -361,7 +361,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum PriceDisplayFormatEnum {
         PRICE_DISPLAY_FORMAT_UNSET = -1,
         PRICE_DISPLAY_FORMAT_DECIMAL_0 = 0,
@@ -388,7 +388,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum SecurityTypeEnum {
         SECURITY_TYPE_UNSET = 0,
         SECURITY_TYPE_FUTURES = 1,
@@ -404,7 +404,7 @@ pub mod DTC {
     }
 
     #[repr(u8)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum PutCallEnum {
         PC_UNSET = 0,
         PC_CALL = 1,
@@ -412,7 +412,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum SearchTypeEnum {
         SEARCH_TYPE_UNSET = 0,
         SEARCH_TYPE_BY_SYMBOL = 1,
@@ -420,7 +420,7 @@ pub mod DTC {
     }
 
     #[repr(i32)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum HistoricalDataIntervalEnum {
         INTERVAL_TICK = 0,
         INTERVAL_1_SECOND = 1,
@@ -441,7 +441,7 @@ pub mod DTC {
     }
 
     #[repr(i16)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum HistoricalPriceDataRejectReasonCodeEnum {
         HPDR_UNSET = 0,
         HPDR_UNABLE_TO_SERVE_DATA_RETRY_IN_SPECIFIED_SECONDS = 1,
@@ -451,7 +451,7 @@ pub mod DTC {
     }
 
     #[repr(i8)]
-    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(KnownLayout, Immutable, Debug, Clone, Copy, PartialEq, Eq)]
     pub enum TradeConditionEnum {
         TRADE_CONDITION_NONE = 0,
         TRADE_CONDITION_NON_LAST_UPDATE_EQUITY_TRADE = 1,
@@ -464,7 +464,7 @@ pub mod DTC {
 
     /// Corresponds to s_MessageHeader
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MessageHeader {
         pub Size: u16,
         pub type_: u16,
@@ -472,7 +472,7 @@ pub mod DTC {
 
     /// Corresponds to s_EncodingRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct EncodingRequest {
         pub Size: u16,
         pub type_: u16,
@@ -483,7 +483,7 @@ pub mod DTC {
 
     /// Corresponds to s_EncodingResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct EncodingResponse {
         pub Size: u16,
         pub type_: u16,
@@ -494,7 +494,7 @@ pub mod DTC {
 
     /// Corresponds to s_LogonRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct LogonRequest {
         pub Size: u16,
         pub type_: u16,
@@ -514,7 +514,7 @@ pub mod DTC {
 
     /// Corresponds to s_LogonResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct LogonResponse {
         pub Size: u16,
         pub type_: u16,
@@ -542,7 +542,7 @@ pub mod DTC {
 
     /// Corresponds to s_Logoff
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct Logoff {
         pub Size: u16,
         pub type_: u16,
@@ -552,7 +552,7 @@ pub mod DTC {
 
     /// Corresponds to s_Heartbeat
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct Heartbeat {
         pub Size: u16,
         pub type_: u16,
@@ -562,7 +562,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataFeedStatus
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataFeedStatus {
         pub Size: u16,
         pub type_: u16,
@@ -571,7 +571,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataFeedSymbolStatus
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataFeedSymbolStatus {
         pub Size: u16,
         pub type_: u16,
@@ -581,7 +581,7 @@ pub mod DTC {
 
     /// Corresponds to s_TradingSymbolStatus
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct TradingSymbolStatus {
         pub Size: u16,
         pub type_: u16,
@@ -591,7 +591,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataRequest {
         pub Size: u16,
         pub type_: u16,
@@ -604,7 +604,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDepthRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDepthRequest {
         pub Size: u16,
         pub type_: u16,
@@ -617,7 +617,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataReject {
         pub Size: u16,
         pub type_: u16,
@@ -627,7 +627,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataSnapshot
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataSnapshot {
         pub Size: u16,
         pub type_: u16,
@@ -655,7 +655,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDepthSnapshotLevel
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDepthSnapshotLevel {
         pub Size: u16,
         pub type_: u16,
@@ -676,7 +676,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDepthSnapshotLevelFloat
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketDepthSnapshotLevelFloat {
         pub Size: u16,
         pub type_: u16,
@@ -695,7 +695,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDepthUpdateLevel
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDepthUpdateLevel {
         pub Size: u16,
         pub type_: u16,
@@ -716,7 +716,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDepthUpdateLevelFloatWithMilliseconds
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketDepthUpdateLevelFloatWithMilliseconds {
         pub Size: u16,
         pub type_: u16,
@@ -733,7 +733,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDepthUpdateLevelNoTimestamp
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketDepthUpdateLevelNoTimestamp {
         pub Size: u16,
         pub type_: u16,
@@ -749,7 +749,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateTradeNoTimestamp
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketDataUpdateTradeNoTimestamp {
         pub Size: u16,
         pub type_: u16,
@@ -767,7 +767,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateSessionSettlement
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateSessionSettlement {
         pub Size: u16,
         pub type_: u16,
@@ -778,7 +778,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateSessionOpen
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateSessionOpen {
         pub Size: u16,
         pub type_: u16,
@@ -789,7 +789,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateSessionNumTrades
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateSessionNumTrades {
         pub Size: u16,
         pub type_: u16,
@@ -800,7 +800,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateTradingSessionDate
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateTradingSessionDate {
         pub Size: u16,
         pub type_: u16,
@@ -810,7 +810,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDepthReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDepthReject {
         pub Size: u16,
         pub type_: u16,
@@ -820,7 +820,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateTrade
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateTrade {
         pub Size: u16,
         pub type_: u16,
@@ -833,7 +833,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateTradeWithUnbundledIndicator
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateTradeWithUnbundledIndicator {
         pub Size: u16,
         pub type_: u16,
@@ -855,7 +855,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateTradeWithUnbundledIndicator2
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketDataUpdateTradeWithUnbundledIndicator2 {
         pub Size: u16,
         pub type_: u16,
@@ -874,7 +874,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateBidAsk
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateBidAsk {
         pub Size: u16,
         pub type_: u16,
@@ -888,7 +888,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateBidAskCompact
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateBidAskCompact {
         pub Size: u16,
         pub type_: u16,
@@ -906,7 +906,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateBidAskFloatWithMicroseconds
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketDataUpdateBidAskFloatWithMicroseconds {
         pub Size: u16,
         pub type_: u16,
@@ -920,7 +920,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateBidAskNoTimeStamp
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketDataUpdateBidAskNoTimeStamp {
         pub Size: u16,
         pub type_: u16,
@@ -937,7 +937,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateTradeCompact
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateTradeCompact {
         pub Size: u16,
         pub type_: u16,
@@ -950,7 +950,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateSessionVolume
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateSessionVolume {
         pub Size: u16,
         pub type_: u16,
@@ -962,7 +962,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateOpenInterest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateOpenInterest {
         pub Size: u16,
         pub type_: u16,
@@ -973,7 +973,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateSessionHigh
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateSessionHigh {
         pub Size: u16,
         pub type_: u16,
@@ -984,7 +984,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateSessionLow
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateSessionLow {
         pub Size: u16,
         pub type_: u16,
@@ -995,7 +995,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketDataUpdateLastTradeSnapshot
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct MarketDataUpdateLastTradeSnapshot {
         pub Size: u16,
         pub type_: u16,
@@ -1011,7 +1011,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketOrdersRequest
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketOrdersRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1024,7 +1024,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketOrdersReject
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketOrdersReject {
         pub Size: u16,
         pub type_: u16,
@@ -1034,7 +1034,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketOrdersAdd
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketOrdersAdd {
         pub Size: u16,
         pub type_: u16,
@@ -1048,7 +1048,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketOrdersModify
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketOrdersModify {
         pub Size: u16,
         pub type_: u16,
@@ -1065,7 +1065,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketOrdersRemove
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketOrdersRemove {
         pub Size: u16,
         pub type_: u16,
@@ -1079,7 +1079,7 @@ pub mod DTC {
 
     /// Corresponds to s_MarketOrdersSnapshotMessageBoundary
     #[repr(C, packed(1))]
-    #[derive(TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Unaligned, Debug, Clone, Copy)]
     pub struct MarketOrdersSnapshotMessageBoundary {
         pub Size: u16,
         pub type_: u16,
@@ -1093,7 +1093,7 @@ pub mod DTC {
 
     /// Corresponds to s_SubmitNewSingleOrder
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct SubmitNewSingleOrder {
         pub Size: u16,
         pub type_: u16,
@@ -1120,7 +1120,7 @@ pub mod DTC {
 
     /// Corresponds to s_SubmitFlattenPositionOrder
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct SubmitFlattenPositionOrder {
         pub Size: u16,
         pub type_: u16,
@@ -1134,7 +1134,7 @@ pub mod DTC {
 
     /// Corresponds to s_CancelReplaceOrder
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct CancelReplaceOrder {
         pub Size: u16,
         pub type_: u16,
@@ -1156,7 +1156,7 @@ pub mod DTC {
 
     /// Corresponds to s_CancelOrder
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct CancelOrder {
         pub Size: u16,
         pub type_: u16,
@@ -1167,7 +1167,7 @@ pub mod DTC {
 
     /// Corresponds to s_SubmitNewOCOOrder
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct SubmitNewOCOOrder {
         pub Size: u16,
         pub type_: u16,
@@ -1205,7 +1205,7 @@ pub mod DTC {
 
     /// Corresponds to s_OpenOrdersRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct OpenOrdersRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1217,7 +1217,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalOrderFillsRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalOrderFillsRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1230,7 +1230,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalOrderFillsReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalOrderFillsReject {
         pub Size: u16,
         pub type_: u16,
@@ -1240,7 +1240,7 @@ pub mod DTC {
 
     /// Corresponds to s_CurrentPositionsRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct CurrentPositionsRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1250,7 +1250,7 @@ pub mod DTC {
 
     /// Corresponds to s_CurrentPositionsReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct CurrentPositionsReject {
         pub Size: u16,
         pub type_: u16,
@@ -1260,7 +1260,7 @@ pub mod DTC {
 
     /// Corresponds to s_OrderUpdate
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct OrderUpdate {
         pub Size: u16,
         pub type_: u16,
@@ -1304,7 +1304,7 @@ pub mod DTC {
 
     /// Corresponds to s_OpenOrdersReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct OpenOrdersReject {
         pub Size: u16,
         pub type_: u16,
@@ -1314,7 +1314,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalOrderFillResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalOrderFillResponse {
         pub Size: u16,
         pub type_: u16,
@@ -1343,7 +1343,7 @@ pub mod DTC {
 
     /// Corresponds to s_PositionUpdate
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct PositionUpdate {
         pub Size: u16,
         pub type_: u16,
@@ -1369,7 +1369,7 @@ pub mod DTC {
 
     /// Corresponds to s_AddCorrectingOrderFill
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct AddCorrectingOrderFill {
         pub Size: u16,
         pub type_: u16,
@@ -1385,7 +1385,7 @@ pub mod DTC {
 
     /// Corresponds to s_CorrectingOrderFillResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct CorrectingOrderFillResponse {
         pub Size: u16,
         pub type_: u16,
@@ -1396,7 +1396,7 @@ pub mod DTC {
 
     /// Corresponds to s_TradeAccountsRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct TradeAccountsRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1405,7 +1405,7 @@ pub mod DTC {
 
     /// Corresponds to s_TradeAccountResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct TradeAccountResponse {
         pub Size: u16,
         pub type_: u16,
@@ -1418,7 +1418,7 @@ pub mod DTC {
 
     /// Corresponds to s_ExchangeListRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct ExchangeListRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1427,7 +1427,7 @@ pub mod DTC {
 
     /// Corresponds to s_ExchangeListResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct ExchangeListResponse {
         pub Size: u16,
         pub type_: u16,
@@ -1439,7 +1439,7 @@ pub mod DTC {
 
     /// Corresponds to s_SymbolsForExchangeRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct SymbolsForExchangeRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1452,7 +1452,7 @@ pub mod DTC {
 
     /// Corresponds to s_UnderlyingSymbolsForExchangeRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct UnderlyingSymbolsForExchangeRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1463,7 +1463,7 @@ pub mod DTC {
 
     /// Corresponds to s_SymbolsForUnderlyingRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct SymbolsForUnderlyingRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1475,7 +1475,7 @@ pub mod DTC {
 
     /// Corresponds to s_SymbolSearchRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct SymbolSearchRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1488,7 +1488,7 @@ pub mod DTC {
 
     /// Corresponds to s_SecurityDefinitionForSymbolRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct SecurityDefinitionForSymbolRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1499,7 +1499,7 @@ pub mod DTC {
 
     /// Corresponds to s_SecurityDefinitionResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct SecurityDefinitionResponse {
         pub Size: u16,
         pub type_: u16,
@@ -1541,7 +1541,7 @@ pub mod DTC {
 
     /// Corresponds to s_SecurityDefinitionReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct SecurityDefinitionReject {
         pub Size: u16,
         pub type_: u16,
@@ -1551,7 +1551,7 @@ pub mod DTC {
 
     /// Corresponds to s_AccountBalanceRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct AccountBalanceRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1561,7 +1561,7 @@ pub mod DTC {
 
     /// Corresponds to s_AccountBalanceReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct AccountBalanceReject {
         pub Size: u16,
         pub type_: u16,
@@ -1571,7 +1571,7 @@ pub mod DTC {
 
     /// Corresponds to s_AccountBalanceUpdate
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct AccountBalanceUpdate {
         pub Size: u16,
         pub type_: u16,
@@ -1607,7 +1607,7 @@ pub mod DTC {
 
     /// Corresponds to s_AccountBalanceAdjustment
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct AccountBalanceAdjustment {
         pub Size: u16,
         pub type_: u16,
@@ -1622,7 +1622,7 @@ pub mod DTC {
 
     /// Corresponds to s_AccountBalanceAdjustmentReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct AccountBalanceAdjustmentReject {
         pub Size: u16,
         pub type_: u16,
@@ -1633,7 +1633,7 @@ pub mod DTC {
 
     /// Corresponds to s_AccountBalanceAdjustmentComplete
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct AccountBalanceAdjustmentComplete {
         pub Size: u16,
         pub type_: u16,
@@ -1645,7 +1645,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalAccountBalancesRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalAccountBalancesRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1656,7 +1656,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalAccountBalancesReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalAccountBalancesReject {
         pub Size: u16,
         pub type_: u16,
@@ -1666,7 +1666,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalAccountBalanceResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalAccountBalanceResponse {
         pub Size: u16,
         pub type_: u16,
@@ -1683,7 +1683,7 @@ pub mod DTC {
 
     /// Corresponds to s_UserMessage
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct UserMessage {
         pub Size: u16,
         pub type_: u16,
@@ -1693,7 +1693,7 @@ pub mod DTC {
 
     /// Corresponds to s_GeneralLogMessage
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct GeneralLogMessage {
         pub Size: u16,
         pub type_: u16,
@@ -1702,7 +1702,7 @@ pub mod DTC {
 
     /// Corresponds to s_AlertMessage
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct AlertMessage {
         pub Size: u16,
         pub type_: u16,
@@ -1712,7 +1712,7 @@ pub mod DTC {
 
     /// Corresponds to s_JournalEntryAdd
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct JournalEntryAdd {
         pub Size: u16,
         pub type_: u16,
@@ -1722,7 +1722,7 @@ pub mod DTC {
 
     /// Corresponds to s_JournalEntriesRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct JournalEntriesRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1732,7 +1732,7 @@ pub mod DTC {
 
     /// Corresponds to s_JournalEntriesReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct JournalEntriesReject {
         pub Size: u16,
         pub type_: u16,
@@ -1742,7 +1742,7 @@ pub mod DTC {
 
     /// Corresponds to s_JournalEntryResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct JournalEntryResponse {
         pub Size: u16,
         pub type_: u16,
@@ -1753,7 +1753,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalPriceDataRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalPriceDataRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1771,7 +1771,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalPriceDataResponseHeader
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalPriceDataResponseHeader {
         pub Size: u16,
         pub type_: u16,
@@ -1784,7 +1784,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalPriceDataReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalPriceDataReject {
         pub Size: u16,
         pub type_: u16,
@@ -1796,7 +1796,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalPriceDataRecordResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalPriceDataRecordResponse {
         pub Size: u16,
         pub type_: u16,
@@ -1826,7 +1826,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalPriceDataTickRecordResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalPriceDataTickRecordResponse {
         pub Size: u16,
         pub type_: u16,
@@ -1840,7 +1840,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalPriceDataResponseTrailer
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalPriceDataResponseTrailer {
         pub Size: u16,
         pub type_: u16,
@@ -1850,7 +1850,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalMarketDepthDataRequest
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalMarketDepthDataRequest {
         pub Size: u16,
         pub type_: u16,
@@ -1865,7 +1865,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalMarketDepthDataResponseHeader
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalMarketDepthDataResponseHeader {
         pub Size: u16,
         pub type_: u16,
@@ -1876,7 +1876,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalMarketDepthDataReject
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalMarketDepthDataReject {
         pub Size: u16,
         pub type_: u16,
@@ -1887,7 +1887,7 @@ pub mod DTC {
 
     /// Corresponds to s_HistoricalMarketDepthDataRecordResponse
     #[repr(C)]
-    #[derive(TryFromBytes, IntoBytes, Debug, Clone, Copy)]
+    #[derive(KnownLayout, Immutable, TryFromBytes, IntoBytes, Debug, Clone, Copy)]
     pub struct HistoricalMarketDepthDataRecordResponse {
         pub Size: u16,
         pub type_: u16,

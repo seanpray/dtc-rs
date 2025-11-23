@@ -8,3 +8,5 @@ license-file = "./LICENSE"
 
 [dependencies]
 zerocopy = { version = "0.8.28", features = ["derive"] }
+
+#[dev-dependencies]
