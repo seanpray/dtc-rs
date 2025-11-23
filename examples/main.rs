@@ -1,7 +1,10 @@
-use dtc_rs::DTC::{self, CURRENT_VERSION, GENERAL_IDENTIFIER_LENGTH, HEARTBEAT, LOGON_REQUEST, TRADE_ACCOUNT_LENGTH, USERNAME_PASSWORD_LENGTH};
-use std::io::prelude::*;
+use dtc_rs::DTC::{
+    self, CURRENT_VERSION, GENERAL_IDENTIFIER_LENGTH, LOGON_REQUEST,
+    TRADE_ACCOUNT_LENGTH, USERNAME_PASSWORD_LENGTH,
+};
+use std::io::{prelude::*, BufReader};
 use std::net::TcpStream;
-use zerocopy::{TryFromBytes, IntoBytes};
+use zerocopy::{IntoBytes, TryFromBytes};
 
 fn main() {
     let mut stream = TcpStream::connect("127.0.0.1:11099").unwrap();
@@ -30,15 +33,30 @@ fn main() {
 
     stream.write_all(login_request.as_bytes()).unwrap();
 
+    let mut reader = BufReader::new(stream);
+
     let mut authenticated = false;
     loop {
-        let payload_size = stream.read_to_end(&mut buf).unwrap();
-        println!("msg");
-        if payload_size == 0 {
-            println!("Recieved Empty Payload, Closing");
-            break;
-        }
-        let bytes = &buf[..payload_size];
+        let mut header_buf = [0u8; 4]; // Assuming 4-byte header
+        reader.read_exact(&mut header_buf).unwrap();
+
+        // Parse header to get message size
+        let header = DTC::MessageHeader::try_ref_from_bytes(&header_buf).unwrap();
+        let total_message_size = header.Size as usize; // or whatever field has the size
+
+        // Read the rest of the message
+        let mut message_buf = vec![0u8; total_message_size - 4]; // minus header size
+        reader.read_exact(&mut message_buf).unwrap();
+
+        // Combine header and message
+        buf.clear();
+        buf.extend_from_slice(&header_buf);
+        buf.extend_from_slice(&message_buf);
+
+        println!("Received message of size: {}", buf.len());
+
+        // Process the message
+        let bytes = &buf[..];
         if bytes.len() < std::mem::size_of::<DTC::MessageHeader>() {
             println!("Message too short for a header");
             return;
@@ -57,6 +75,12 @@ fn main() {
                     if let Ok(msg) = DTC::LogonResponse::try_ref_from_bytes(bytes) {
                         // Now you can safely use msg
                         println!("logon response: {:?}", msg);
+                        authenticated = true;
+                    }
+                }
+                DTC::HEARTBEAT => {
+                    if let Ok(msg) = DTC::Heartbeat::try_ref_from_bytes(bytes) {
+                        println!("Heartbeat: {:?}", msg);
                     }
                 }
                 // ... other message types
